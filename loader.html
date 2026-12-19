@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HQ — The New Front Row</title>
+<meta name="apple-mobile-web-app-title" content="HQ">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#111111">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{ --black:#111111; --panel:#171717; --line2:rgba(245,240,232,.16);
+    --cream:#F5F0E8; --gold:#B8953A; --terra:#C0644C; --ink2:#b8b2a6;
+    --serif:'Cormorant Garamond',Georgia,serif; --sans:'Jost',system-ui,sans-serif; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--black);color:var(--cream);font-family:var(--sans);font-weight:400;line-height:1.5;min-height:100vh}
+  #load{position:fixed;inset:0;background:var(--black);display:flex;flex-direction:column;
+    align-items:center;justify-content:center;z-index:100;gap:15px;padding:24px;text-align:center}
+  #load .eye{font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold)}
+  #load h1{font-family:var(--serif);font-weight:600;font-size:44px;line-height:1}
+  #load .sub{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--ink2)}
+  #lmsg{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);min-height:14px}
+  #lretry{display:none;background:var(--gold);color:var(--black);border:none;padding:10px 26px;font-size:11px;
+    letter-spacing:.2em;text-transform:uppercase;font-weight:500;border-radius:4px;cursor:pointer;font-family:inherit}
+</style>
+</head>
+<body>
+<!-- HQ LOADER (Phase 45): this page is index.html and should essentially
+     never change again. GitHub Pages serves it with Cache-Control:
+     max-age=600, which used to strand browsers on stale builds for up
+     to 10 minutes after every deploy. The app itself lives in
+     app.html and is fetched below with cache:"no-store" plus a
+     cache-busting query, then written over this document - so every
+     future phase ships by replacing app.html only, and the new build
+     is what loads, on the next load, with no delay. -->
+<div id="load">
+  <span class="eye">The New Front Row</span>
+  <h1>HQ</h1>
+  <div class="sub">Style, Storytelling, and Sh*t We Need to Talk About</div>
+  <div id="lmsg">Loading</div>
+  <button id="lretry" onclick="loadApp()">Retry</button>
+</div>
+<script>
+function loadApp(){
+  var msg=document.getElementById("lmsg"), btn=document.getElementById("lretry");
+  if(msg) msg.textContent="Loading";
+  if(btn) btn.style.display="none";
+  fetch("app.html?v="+Date.now(), {cache:"no-store"})
+    .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.text(); })
+    .then(function(html){ document.open(); document.write(html); document.close(); })
+    .catch(function(){
+      if(msg) msg.textContent="Could not load HQ — check your connection";
+      if(btn) btn.style.display="inline-block";
+    });
+}
+loadApp();
+</script>
+</body>
+</html>
